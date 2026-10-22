@@ -1,0 +1,26 @@
+#EXTM3U
+#EXT-X-VERSION:6
+## Generated with https://github.com/shaka-project/shaka-packager version v3.8.0-75b2faf-release
+#EXT-X-TARGETDURATION:5
+#EXT-X-MEDIA-SEQUENCE:75682
+#EXT-X-MAP:URI="player-source/audio_und_2c_128k_aac_init.mp4"
+#EXTINF:4.011,
+player-source/audio_und_2c_128k_aac_75683.mp4
+#EXTINF:3.989,
+player-source/audio_und_2c_128k_aac_75684.mp4
+#EXTINF:4.011,
+player-source/audio_und_2c_128k_aac_75685.mp4
+#EXTINF:3.989,
+player-source/audio_und_2c_128k_aac_75686.mp4
+#EXTINF:4.011,
+player-source/audio_und_2c_128k_aac_75687.mp4
+#EXTINF:3.989,
+player-source/audio_und_2c_128k_aac_75688.mp4
+#EXTINF:4.011,
+player-source/audio_und_2c_128k_aac_75689.mp4
+#EXTINF:3.989,
+player-source/audio_und_2c_128k_aac_75690.mp4
+#EXTINF:4.011,
+player-source/audio_und_2c_128k_aac_75691.mp4
+#EXTINF:3.989,
+player-source/audio_und_2c_128k_aac_75692.mp4

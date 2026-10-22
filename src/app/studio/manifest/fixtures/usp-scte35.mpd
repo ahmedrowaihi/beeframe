@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created with Unified Streaming Platform (version=1.15.13-32113) -->
+<MPD
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="urn:mpeg:dash:schema:mpd:2011"
+  xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 http://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-DASH_schema_files/DASH-MPD.xsd"
+  type="dynamic"
+  availabilityStartTime="1970-01-01T00:00:00Z"
+  publishTime="2026-09-14T22:05:49.015781Z"
+  minimumUpdatePeriod="PT2S"
+  timeShiftBufferDepth="PT10M"
+  maxSegmentDuration="PT3S"
+  minBufferTime="PT10S"
+  profiles="urn:mpeg:dash:profile:isoff-live:2011,urn:com:dashif:dash264">
+  <Period
+    id="1"
+    start="PT0S">
+    <BaseURL>dash/</BaseURL>
+    <EventStream
+      schemeIdUri="urn:scte:scte35:2014:xml+bin"
+      timescale="1000">
+      <!-- 2026-09-14T21:56:09.600000Z - 2026-09-14T21:56:48Z -->
+      <Event
+        presentationTime="1789422969600"
+        duration="38400"
+        id="14793510">
+        <Signal
+          xmlns="http://www.scte.org/schemas/35/2016">
+          <Binary>/DAgAAAAAAAAAP/wDwUA4bsmf//+ADS8AMAAAAAAAORhJCQ=</Binary>
+        </Signal>
+      </Event>
+    </EventStream>
+    <AdaptationSet
+      id="1"
+      group="1"
+      contentType="audio"
+      lang="en"
+      minBandwidth="64000"
+      maxBandwidth="128000"
+      segmentAlignment="true"
+      audioSamplingRate="48000"
+      mimeType="audio/mp4"
+      codecs="mp4a.40.2"
+      startWithSAP="1">
+      <AudioChannelConfiguration
+        schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011"
+        value="1" />
+      <Role schemeIdUri="urn:mpeg:dash:role:2011" value="main" />
+      <SegmentTemplate
+        timescale="48000"
+        startNumber="931991117"
+        initialization="scte35-$RepresentationID$.dash"
+        media="scte35-$RepresentationID$-$Time$.dash">
+        <!-- 2026-09-14T21:55:42.720000Z / 1789422942 - 2026-09-14T22:05:43.680000Z -->
+        <SegmentTimeline>
+          <S t="85892301250560" d="92160" r="312" />
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation
+        id="audio_eng=64000"
+        bandwidth="64000">
+      </Representation>
+      <Representation
+        id="audio_eng=128000"
+        bandwidth="128000">
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet
+      id="2"
+      group="2"
+      contentType="video"
+      par="16:9"
+      minBandwidth="500000"
+      maxBandwidth="1000000"
+      segmentAlignment="true"
+      width="1280"
+      height="720"
+      sar="1:1"
+      frameRate="25"
+      mimeType="video/mp4"
+      codecs="avc1.42C01F"
+      startWithSAP="1">
+      <Role schemeIdUri="urn:mpeg:dash:role:2011" value="main" />
+      <SegmentTemplate
+        timescale="600"
+        startNumber="931991117"
+        initialization="scte35-$RepresentationID$.dash"
+        media="scte35-$RepresentationID$-$Time$.dash">
+        <!-- 2026-09-14T21:55:42.720000Z / 1789422942 - 2026-09-14T22:05:43.680000Z -->
+        <SegmentTimeline>
+          <S t="1073653765632" d="1152" r="312" />
+        </SegmentTimeline>
+      </SegmentTemplate>
+      <Representation
+        id="video=500000"
+        bandwidth="500000"
+        scanType="progressive">
+      </Representation>
+      <Representation
+        id="video=1000000"
+        bandwidth="1000000"
+        scanType="progressive">
+      </Representation>
+    </AdaptationSet>
+  </Period>
+  <UTCTiming
+    schemeIdUri="urn:mpeg:dash:utc:http-iso:2014"
+    value="https://time.akamai.com/?iso" />
+</MPD>
