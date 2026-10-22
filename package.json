@@ -1,0 +1,163 @@
+{
+  "name": "beeframe",
+  "version": "0.1.0-alpha.3",
+  "description": "Video origins and the tools that test them, built on mediabunny: a just-in-time HLS and DASH packager served over the WHATWG fetch contract, live ingest, ad breaks, DRM, CMCD, SCTE-35, and a fault-injecting studio that reads back how a player handled each run.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmedrowaihi/beeframe.git"
+  },
+  "homepage": "https://github.com/ahmedrowaihi/beeframe#readme",
+  "bugs": "https://github.com/ahmedrowaihi/beeframe/issues",
+  "type": "module",
+  "sideEffects": [],
+  "packageManager": "pnpm@11.15.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./base/*": "./src/protocol/base/*.ts",
+    "./spec/*": "./src/protocol/spec/*.ts",
+    "./scte35": "./src/protocol/scte35/Scte35.ts",
+    "./scte35/*": "./src/protocol/scte35/*.ts",
+    "./ts": "./src/protocol/ts/Ts.ts",
+    "./ts/*": "./src/protocol/ts/*.ts",
+    "./cmcd": "./src/protocol/cmcd/Cmcd.ts",
+    "./cmcd/*": "./src/protocol/cmcd/*.ts",
+    "./http/*": "./src/protocol/http/*.ts",
+    "./ladder": "./src/protocol/ladder/Ladder.ts",
+    "./ladder/*": "./src/protocol/ladder/*.ts",
+    "./schema/*": "./src/protocol/schema/*.ts",
+    "./encoder": "./src/stream/encoder/Encode.ts",
+    "./encoder/*": "./src/stream/encoder/*.ts",
+    "./packager/*": "./src/stream/packager/*.ts",
+    "./packager/serve/*": "./src/stream/packager/serve/*.ts",
+    "./packager/drm/*": "./src/stream/packager/drm/*.ts",
+    "./packager/cpix/*": "./src/stream/packager/cpix/*.ts",
+    "./breaks/*": "./src/stream/breaks/*.ts",
+    "./ads/*": "./src/stream/ads/*.ts",
+    "./relay/*": "./src/stream/relay/*.ts",
+    "./store/*": "./src/runtime/store/*.ts",
+    "./gen/*": "./src/runtime/gen/*.ts",
+    "./ingest/*": "./src/runtime/ingest/*.ts",
+    "./studio/core/*": "./src/app/studio/core/*.ts",
+    "./studio/findings/*": "./src/app/studio/findings/*.ts",
+    "./studio/livesim/*": "./src/app/studio/livesim/*.ts",
+    "./studio/manifest/*": "./src/app/studio/manifest/*.ts",
+    "./studio/proxy/*": "./src/app/studio/proxy/*.ts",
+    "./studio/*": "./src/app/studio/*.ts"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/stream/encoder/vmaf",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./package.json": "./package.json",
+      "./base/*": "./dist/protocol/base/*.js",
+      "./spec/*": "./dist/protocol/spec/*.js",
+      "./scte35": "./dist/protocol/scte35/Scte35.js",
+      "./scte35/*": "./dist/protocol/scte35/*.js",
+      "./ts": "./dist/protocol/ts/Ts.js",
+      "./ts/*": "./dist/protocol/ts/*.js",
+      "./cmcd": "./dist/protocol/cmcd/Cmcd.js",
+      "./cmcd/*": "./dist/protocol/cmcd/*.js",
+      "./http/*": "./dist/protocol/http/*.js",
+      "./ladder": "./dist/protocol/ladder/Ladder.js",
+      "./ladder/*": "./dist/protocol/ladder/*.js",
+      "./schema/*": "./dist/protocol/schema/*.js",
+      "./encoder": "./dist/stream/encoder/Encode.js",
+      "./encoder/*": "./dist/stream/encoder/*.js",
+      "./packager/*": "./dist/stream/packager/*.js",
+      "./packager/serve/*": "./dist/stream/packager/serve/*.js",
+      "./packager/drm/*": "./dist/stream/packager/drm/*.js",
+      "./packager/cpix/*": "./dist/stream/packager/cpix/*.js",
+      "./breaks/*": "./dist/stream/breaks/*.js",
+      "./ads/*": "./dist/stream/ads/*.js",
+      "./relay/*": "./dist/stream/relay/*.js",
+      "./store/*": "./dist/runtime/store/*.js",
+      "./gen/*": "./dist/runtime/gen/*.js",
+      "./ingest/*": "./dist/runtime/ingest/*.js",
+      "./studio/core/*": "./dist/app/studio/core/*.js",
+      "./studio/findings/*": "./dist/app/studio/findings/*.js",
+      "./studio/livesim/*": "./dist/app/studio/livesim/*.js",
+      "./studio/manifest/*": "./dist/app/studio/manifest/*.js",
+      "./studio/proxy/*": "./dist/app/studio/proxy/*.js",
+      "./studio/*": "./dist/app/studio/*.js"
+    }
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -b tsconfig.build.json && node -e \"fs.cpSync('src/stream/encoder/vmaf','dist/stream/encoder/vmaf',{recursive:true})\"",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "dev": "node tools/conformance/dev.ts",
+    "verify": "node tools/conformance/verify.ts",
+    "verify-origin": "node tools/conformance/verify-origin.ts",
+    "verify-store": "node tools/conformance/verify-store.ts",
+    "soak": "node --expose-gc tools/conformance/soak.ts",
+    "verify-cdn": "node tools/conformance/verify-cdn.ts",
+    "capture-ingest": "node tools/conformance/capture-ingest.ts",
+    "replay-ingest": "node tools/conformance/replay-ingest.ts",
+    "distil-capture": "node tools/conformance/distil-capture.ts",
+    "verify-drm": "node tools/conformance/verify-drm.ts",
+    "licence-origin": "node tools/conformance/licence-origin.ts",
+    "bench": "node tools/conformance/bench.ts",
+    "bench-origin": "node tools/conformance/origin-bench.ts",
+    "make-bench-video": "node tools/conformance/make-bench-video.ts",
+    "rendition": "node tools/conformance/rendition.ts",
+    "reordering": "node tools/conformance/reordering.ts",
+    "make-assets": "node tools/conformance/make-assets.ts",
+    "qvbr-calibrate": "node tools/conformance/qvbr-calibrate.ts",
+    "pack-check": "node tools/conformance/pack-check.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "mediabunny": "npm:@ahmedrowaihi/mediabunny@1.66.1-beta.809"
+  },
+  "peerDependencies": {
+    "@mediabunny/server": "npm:@ahmedrowaihi/mediabunny-server@1.66.1-beta.809",
+    "cpixts": "^0.2.0",
+    "node-av": "^6.2.0",
+    "shaka-player": "5.3.2"
+  },
+  "peerDependenciesMeta": {
+    "@mediabunny/server": {
+      "optional": true
+    },
+    "cpixts": {
+      "optional": true
+    },
+    "node-av": {
+      "optional": true
+    },
+    "shaka-player": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.0.3",
+    "@mediabunny/server": "npm:@ahmedrowaihi/mediabunny-server@1.66.1-beta.809",
+    "@oxlint/plugins": "1.90.0",
+    "@types/node": "26.6.5",
+    "aws4fetch": "1.0.20",
+    "cpixts": "^0.2.0",
+    "dashjs": "5.2.1",
+    "esbuild": "0.28.2",
+    "hls.js": "1.7.3",
+    "node-av": "6.2.0",
+    "oxlint": "1.90.0",
+    "oxlint-tsgolint": "7.0.2005",
+    "playwright": "1.64.1",
+    "shaka-player": "5.3.2",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5"
+  }
+}

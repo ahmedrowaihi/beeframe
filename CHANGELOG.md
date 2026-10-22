@@ -1,0 +1,29 @@
+# beeframe
+
+## 0.1.0-alpha.3
+
+### Patch Changes
+
+- Untangled: each fact written once (SCTE-35 parsing, the bit reader, the key period of a segment, live outputs behind one interface per container, the caption reader, timecode arithmetic), `Decision` split by job, the testing tool's URLs out of `beeframe/breaks`.
+  
+  Fixed: a manifest could announce a key its segment was not under; a growing live segment shifted under ID3 and a TS part changed under an immutable header; a variant `.ts`'s ETag named a picture its body lacked; an unpublished sheet answered 304; a protected TS part with no key URI was served sealed; muxed MPEG-TS dropped ID3 and audio description; live outputs dropped an audio track's language and an fMP4 input's ID3; a table split across TS packets was cut short; a thumbnails-only filter differed between HLS and DASH.
+  
+  Changed: `POST /v1/scenarios` refuses an unbuildable stream as `UnsupportedStream` (was `InvalidStream`); `receiverOf` is the one ingest constructor, events through `onEvent`; ads events through `onEvent` (no console output).
+
+## 0.1.0-alpha.2
+
+### Patch Changes
+
+- On mediabunny fork 1.66.1-beta.809, whose packages state their `mediabunny` peer optional: `beeframe` installs beside `@mediabunny/server` without `legacy-peer-deps`, one copy of the core in the tree.
+
+## 0.1.0-alpha.1
+
+### Patch Changes
+
+- Publish the tarball pnpm packs, so `exports` resolve to `dist/*.js`.
+
+## 0.1.0-alpha.0
+
+### Minor Changes
+
+- First alpha: a just-in-time HLS and DASH origin, live encoding and DASH-IF ingest, ad decisions and stitching, DRM, and a fault-injecting studio for testing players, as libraries on the WHATWG fetch contract.

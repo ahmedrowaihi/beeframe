@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="4.3" xmlns="http://www.iab.com/VAST">
+  <Ad id="overlay-ad">
+    <InLine>
+      <AdSystem version="1">example</AdSystem>
+      <AdTitle>banner</AdTitle>
+      <Impression><![CDATA[https://example.com/overlay/impression]]></Impression>
+      <Error><![CDATA[https://example.com/overlay/error?code=[ERRORCODE]]]></Error>
+      <Creatives>
+        <Creative id="banner">
+          <NonLinearAds>
+            <NonLinear id="lower-third" width="480" height="70" minSuggestedDuration="00:00:10">
+              <StaticResource creativeType="image/png"><![CDATA[https://example.com/overlay/banner.png]]></StaticResource>
+              <NonLinearClickThrough><![CDATA[https://example.com/landing]]></NonLinearClickThrough>
+              <NonLinearClickTracking><![CDATA[https://example.com/overlay/click]]></NonLinearClickTracking>
+            </NonLinear>
+            <NonLinear id="frame" width="300" height="250">
+              <IFrameResource><![CDATA[https://example.com/overlay/frame.html]]></IFrameResource>
+            </NonLinear>
+            <TrackingEvents>
+              <Tracking event="creativeView"><![CDATA[https://example.com/overlay/view]]></Tracking>
+            </TrackingEvents>
+          </NonLinearAds>
+        </Creative>
+      </Creatives>
+    </InLine>
+  </Ad>
+</VAST>

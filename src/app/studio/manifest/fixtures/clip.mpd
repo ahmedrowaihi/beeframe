@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd" profiles="urn:mpeg:dash:profile:isoff-live:2011" minBufferTime="PT2S" type="static" mediaPresentationDuration="PT60S">
+  <Period id="0">
+    <AdaptationSet id="0" contentType="audio" startWithSAP="1" segmentAlignment="true">
+      <Representation id="0" bandwidth="74563" codecs="mp4a.40.2" mimeType="audio/mp4" audioSamplingRate="48000">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="1"/>
+        <SegmentTemplate timescale="48000" initialization="init-1.m4s" media="segment-1-$Number$.m4s" startNumber="1">
+          <SegmentTimeline>
+            <S t="0" d="95232" r="1"/>
+            <S t="190464" d="95616"/>
+            <S t="286080" d="95232" r="1"/>
+            <S t="476544" d="95616"/>
+            <S t="572160" d="95232"/>
+            <S t="667392" d="95616"/>
+            <S t="763008" d="95232" r="1"/>
+            <S t="953472" d="95616"/>
+            <S t="1049088" d="95232"/>
+            <S t="1144320" d="95616"/>
+            <S t="1239936" d="95232" r="1"/>
+            <S t="1430400" d="95616"/>
+            <S t="1526016" d="95232"/>
+            <S t="1621248" d="95616"/>
+            <S t="1716864" d="95232" r="1"/>
+            <S t="1907328" d="95616"/>
+            <S t="2002944" d="95232"/>
+            <S t="2098176" d="95616"/>
+            <S t="2193792" d="95232" r="1"/>
+            <S t="2384256" d="95616"/>
+            <S t="2479872" d="95232"/>
+            <S t="2575104" d="95616"/>
+            <S t="2670720" d="95232" r="1"/>
+            <S t="2861184" d="19840"/>
+          </SegmentTimeline>
+        </SegmentTemplate>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="1" contentType="video" maxWidth="1280" maxHeight="720" segmentAlignment="true">
+      <Representation id="1" bandwidth="1189548" codecs="avc1.64001e" mimeType="video/mp4" width="640" height="360">
+        <SegmentTemplate timescale="90000" initialization="init-2.m4s" media="segment-2-$Number$.m4s" startNumber="1">
+          <SegmentTimeline>
+            <S t="0" d="180000" r="29"/>
+          </SegmentTimeline>
+        </SegmentTemplate>
+      </Representation>
+      <Representation id="2" bandwidth="2926640" codecs="avc1.64001f" mimeType="video/mp4" width="1280" height="720">
+        <SegmentTemplate timescale="90000" initialization="init-3.m4s" media="segment-3-$Number$.m4s" startNumber="1">
+          <SegmentTimeline>
+            <S t="0" d="180000" r="29"/>
+          </SegmentTimeline>
+        </SegmentTemplate>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>
