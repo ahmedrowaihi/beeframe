@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vmap:VMAP xmlns:vmap="http://www.iab.net/videosuite/vmap" version="1.0">
+  <vmap:AdBreak timeOffset="start" breakType="linear" breakId="preroll">
+    <vmap:AdSource id="preroll-ad" allowMultipleAds="false" followRedirects="true">
+      <vmap:AdTagURI templateType="vast3"><![CDATA[https://ads.example/vast?pos=preroll]]></vmap:AdTagURI>
+    </vmap:AdSource>
+    <vmap:TrackingEvents>
+      <vmap:Tracking event="breakStart"><![CDATA[https://ads.example/break/preroll/start]]></vmap:Tracking>
+      <vmap:Tracking event="breakEnd"><![CDATA[https://ads.example/break/preroll/end]]></vmap:Tracking>
+      <vmap:Tracking event="error"><![CDATA[https://ads.example/break/preroll/error?code=[ERROR_CODE]]]></vmap:Tracking>
+    </vmap:TrackingEvents>
+  </vmap:AdBreak>
+  <vmap:AdBreak timeOffset="00:00:10.000" breakType="linear" breakId="midroll-1">
+    <vmap:AdSource id="midroll-1-ad">
+      <vmap:VASTAdData>
+        <VAST version="3.0">
+          <Ad id="mid">
+            <InLine>
+              <AdSystem>example</AdSystem>
+              <AdTitle>mid</AdTitle>
+              <Impression><![CDATA[https://ads.example/mid/impression]]></Impression>
+              <Creatives>
+                <Creative>
+                  <Linear>
+                    <Duration>00:00:06</Duration>
+                    <MediaFiles>
+                      <MediaFile delivery="progressive" type="video/mp4" width="640" height="360"><![CDATA[https://ads.example/mid.mp4]]></MediaFile>
+                    </MediaFiles>
+                  </Linear>
+                </Creative>
+              </Creatives>
+            </InLine>
+          </Ad>
+        </VAST>
+      </vmap:VASTAdData>
+    </vmap:AdSource>
+  </vmap:AdBreak>
+  <vmap:AdBreak timeOffset="50%" breakType="nonlinear" breakId="overlay">
+    <vmap:AdSource id="overlay-ad">
+      <vmap:AdTagURI templateType="vast3"><![CDATA[https://ads.example/vast?pos=overlay]]></vmap:AdTagURI>
+    </vmap:AdSource>
+  </vmap:AdBreak>
+  <vmap:AdBreak timeOffset="end" breakType="linear,nonlinear" breakId="postroll">
+    <vmap:AdSource id="postroll-ad">
+      <vmap:AdTagURI templateType="vast3"><![CDATA[https://ads.example/vast?pos=postroll]]></vmap:AdTagURI>
+    </vmap:AdSource>
+  </vmap:AdBreak>
+  <vmap:AdBreak timeOffset="#1" breakType="linear" breakId="positional"/>
+</vmap:VMAP>

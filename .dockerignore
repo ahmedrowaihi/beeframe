@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+.git
+assets
+cache
+capture
+data
+docs
+tools
+!tools/conformance/capture-ingest.ts
