@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="4.3" xmlns="http://www.iab.com/VAST">
+  <Ad id="extras">
+    <InLine>
+      <AdSystem>example</AdSystem>
+      <AdTitle>extras</AdTitle>
+      <Impression><![CDATA[https://example.com/extras/impression]]></Impression>
+      <AdVerifications>
+        <Verification vendor="company.com-omid">
+          <JavaScriptResource apiFramework="omid" browserOptional="true"><![CDATA[https://verification.example.com/omid.js]]></JavaScriptResource>
+          <TrackingEvents>
+            <Tracking event="verificationNotExecuted"><![CDATA[https://verification.example.com/not-executed/[REASON]]]></Tracking>
+          </TrackingEvents>
+          <VerificationParameters><![CDATA[{"campaign":7}]]></VerificationParameters>
+        </Verification>
+      </AdVerifications>
+      <Creatives>
+        <Creative id="linear" sequence="1">
+          <Linear skipoffset="00:00:05">
+            <Duration>00:00:10</Duration>
+            <AdParameters><![CDATA[{"skin":"dark"}]]></AdParameters>
+            <MediaFiles>
+              <MediaFile delivery="progressive" type="video/mp4" width="1280" height="720"><![CDATA[https://example.com/extras.mp4]]></MediaFile>
+            </MediaFiles>
+            <VideoClicks>
+              <ClickThrough id="landing"><![CDATA[https://example.com/landing]]></ClickThrough>
+              <ClickTracking><![CDATA[https://example.com/extras/click]]></ClickTracking>
+            </VideoClicks>
+            <Icons>
+              <Icon program="AdChoices" width="60" height="20" xPosition="right" yPosition="top" offset="00:00:01">
+                <StaticResource creativeType="image/png"><![CDATA[https://example.com/adchoices.png]]></StaticResource>
+                <IconClicks>
+                  <IconClickThrough><![CDATA[https://example.com/why]]></IconClickThrough>
+                  <IconClickTracking id="why"><![CDATA[https://example.com/why/click]]></IconClickTracking>
+                </IconClicks>
+                <IconViewTracking><![CDATA[https://example.com/why/view]]></IconViewTracking>
+              </Icon>
+            </Icons>
+          </Linear>
+        </Creative>
+        <Creative id="banner" sequence="1">
+          <CompanionAds>
+            <Companion id="2" width="300" height="250">
+              <StaticResource creativeType="image/png"><![CDATA[https://example.com/companion.png]]></StaticResource>
+              <TrackingEvents>
+                <Tracking event="creativeView"><![CDATA[https://example.com/companion/view]]></Tracking>
+              </TrackingEvents>
+              <CompanionClickThrough><![CDATA[https://example.com/companion/landing]]></CompanionClickThrough>
+            </Companion>
+          </CompanionAds>
+        </Creative>
+      </Creatives>
+      <Extensions>
+        <Extension type="InteractiveCreativeFile"><InteractiveCreativeFile type="text/html" apiFramework="SIMID">https://example.com/simid.html</InteractiveCreativeFile></Extension>
+        <Extension type="AdVerifications">
+          <AdVerifications>
+            <Verification vendor="vast3-vendor">
+              <JavaScriptResource apiFramework="omid"><![CDATA[https://verification.example.com/vast3.js]]></JavaScriptResource>
+            </Verification>
+          </AdVerifications>
+        </Extension>
+      </Extensions>
+    </InLine>
+  </Ad>
+</VAST>
