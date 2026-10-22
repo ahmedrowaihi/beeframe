@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MPD xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd" xmlns="urn:mpeg:dash:schema:mpd:2011" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011" minBufferTime="PT2S" minimumUpdatePeriod="PT2S" timeShiftBufferDepth="PT10S" availabilityStartTime="2024-01-01T00:00:00.000Z">
+  <Period id="0">
+    <AdaptationSet id="0" contentType="audio" startWithSAP="1" segmentAlignment="true">
+      <Representation id="0" bandwidth="74563" codecs="mp4a.40.2" mimeType="audio/mp4" audioSamplingRate="48000">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="1"/>
+        <SegmentTemplate media="segment-1-$Number$.m4s" initialization="init-1.m4s" timescale="48000" startNumber="44100998">
+          <SegmentTimeline>
+            <S t="4097125039872" d="95232"/>
+            <S t="4097125135104" d="95616"/>
+            <S t="4097125230720" d="95232"/>
+            <S t="4097125325952" d="95232"/>
+            <S t="4097125421184" d="19840"/>
+          </SegmentTimeline>
+        </SegmentTemplate>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet id="1" contentType="video" width="1280" height="720" segmentAlignment="true">
+      <Representation id="1" bandwidth="2926640" codecs="avc1.64001f" mimeType="video/mp4">
+        <SegmentTemplate media="segment-2-$Number$.m4s" initialization="init-2.m4s" timescale="90000" startNumber="42678385">
+          <SegmentTimeline>
+            <S t="7682109300000" d="180000"/>
+            <S t="7682109480000" d="180000"/>
+            <S t="7682109660000" d="180000"/>
+            <S t="7682109840000" d="180000"/>
+            <S t="7682110020000" d="180000"/>
+          </SegmentTimeline>
+        </SegmentTemplate>
+      </Representation>
+    </AdaptationSet>
+  </Period>
+</MPD>
