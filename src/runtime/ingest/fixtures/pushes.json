@@ -1,0 +1,42 @@
+[
+  {
+    "path": "ch1/v0/init.cmfv",
+    "file": "v0-init.cmfv"
+  },
+  {
+    "path": "ch1/v0/1.cmfv",
+    "file": "v0-1.cmfv"
+  },
+  {
+    "path": "ch1/v0/2.cmfv",
+    "file": "v0-2.cmfv"
+  },
+  {
+    "path": "ch1/v0/3.cmfv",
+    "file": "v0-3.cmfv"
+  },
+  {
+    "path": "ch1/a0/init.cmfa",
+    "file": "a0-init.cmfa"
+  },
+  {
+    "path": "ch1/a0/1.cmfa",
+    "file": "a0-1.cmfa"
+  },
+  {
+    "path": "ch1/a0/2.cmfa",
+    "file": "a0-2.cmfa"
+  },
+  {
+    "path": "ch1/a0/3.cmfa",
+    "file": "a0-3.cmfa"
+  },
+  {
+    "path": "ch1/m0/init.cmfm",
+    "file": "m0-init.cmfm"
+  },
+  {
+    "path": "ch1/m0/1.cmfm",
+    "file": "m0-1.cmfm"
+  }
+]

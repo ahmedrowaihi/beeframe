@@ -1,0 +1,26 @@
+#EXTM3U
+#EXT-X-VERSION:6
+## Generated with https://github.com/shaka-project/shaka-packager version v3.8.0-75b2faf-release
+#EXT-X-TARGETDURATION:5
+#EXT-X-MEDIA-SEQUENCE:75683
+#EXT-X-MAP:URI="player-source/video_720p_2M_h264_init.mp4"
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75684.mp4
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75685.mp4
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75686.mp4
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75687.mp4
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75688.mp4
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75689.mp4
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75690.mp4
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75691.mp4
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75692.mp4
+#EXTINF:4.000,
+player-source/video_720p_2M_h264_75693.mp4
