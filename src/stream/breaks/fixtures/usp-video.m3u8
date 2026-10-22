@@ -1,0 +1,31 @@
+#EXTM3U
+#EXT-X-VERSION:6
+## Created with Unified Streaming Platform (version=1.15.13-32113)
+#EXT-X-MEDIA-SEQUENCE:931986117
+#EXT-X-INDEPENDENT-SEGMENTS
+#EXT-X-TARGETDURATION:3
+#USP-X-TIMESTAMP-MAP:MPEGTS=3108013984,LOCAL=2026-09-14T19:15:42.720000Z
+#EXT-X-MAP:URI="hls/scte35-video=500000.m4s"
+#EXT-X-PROGRAM-DATE-TIME:2026-09-14T19:15:42.720000Z
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986117.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986118.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986119.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986120.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986121.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986122.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986123.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986124.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986125.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986126.m4s
+#EXTINF:1.92, no desc
+hls/scte35-video=500000-931986127.m4s

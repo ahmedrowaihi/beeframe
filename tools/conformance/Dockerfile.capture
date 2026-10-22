@@ -1,0 +1,26 @@
+# A recorder for what a live encoder pushes, small enough to run anywhere a container runs.
+#
+#   docker build -f tools/conformance/Dockerfile.capture -t ghcr.io/<you>/beeframe-capture:1 .
+#   docker push ghcr.io/<you>/beeframe-capture:1
+#
+# It needs no dependencies: the recorder is one file on node:slim, which is also what keeps it honest
+# under load, since nothing sits between the socket and the disk.
+FROM node:24-slim
+
+# tar streams the capture back out through GET /<secret>/_capture.tar, since a container's disk does
+# not outlive it.
+RUN apt-get update && apt-get install -y --no-install-recommends tar && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY tools/conformance/capture-ingest.ts ./capture-ingest.ts
+
+# Written under a volume where one is mounted, and under the container's own disk where none is.
+ENV CAPTURE_DIR=/data \
+    CAPTURE_BODIES_PER_ROUTE=6 \
+    CAPTURE_MAX_MB=3000 \
+    PORT=3000
+VOLUME /data
+EXPOSE 3000
+
+# Node 24 runs TypeScript by stripping its types, so there is no build step to go stale.
+CMD ["node", "capture-ingest.ts"]
