@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  koffi: true
+  node-av: true
+  protobufjs: false
+minimumReleaseAge: 0

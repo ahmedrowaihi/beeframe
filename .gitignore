@@ -1,0 +1,19 @@
+node_modules/
+out/
+dist/
+assets/
+cache/
+data/
+.repos/
+capture/
+
+# The studio has no build: a .js beside the source is a stray tsc run.
+src/app/studio/*.js
+tools/conformance/fixtures/
+
+# Worktrees an agent works in, created inside the repo by the harness.
+.claude/worktrees/
+plans/
+
+# A README example the Readmes guard extracts while it type-checks it.
+.readme/
